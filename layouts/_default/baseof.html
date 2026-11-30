@@ -1,0 +1,18 @@
+<!DOCTYPE HTML>
+<!-- Overrides the hugo-story baseof only to set the document language. -->
+<html lang="{{ site.Language.Locale }}">
+
+	{{ partial "head" . }}
+
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+		<div id="wrapper" class="divided">
+            {{- block "main" . }}{{- end }}
+		<!-- Wrapper -->
+		</div>
+
+		{{ partial "scripts" . }}
+
+	</body>
+</html>

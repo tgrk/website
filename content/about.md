@@ -1,5 +1,7 @@
 ---
 title: 'About'
+description: "Martin Wišo is a Berlin-based software engineer from Prague working on distributed systems, backend and platform architecture with Erlang/OTP and Elixir."
+schemaType: ProfilePage
 date: '2017-09-24'
 layout: 'about'
 menu: 'main'

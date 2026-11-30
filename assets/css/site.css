@@ -930,6 +930,7 @@ nav[aria-label="Post topics"] h2 {
 .post-cover img {
   display: block;
   width: 100%;
+  height: auto;
   border-radius: 4px;
 }
 

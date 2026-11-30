@@ -7,7 +7,7 @@ The site uses the `hugo-story` theme with local overrides for layout, navigation
 ## Quickstart
 
 Prerequisites:
-- Hugo (the extended build is not required; the stylesheet is plain CSS)
+- Hugo 0.171.0 (pinned in `.github/workflows/deploy.yml`; templates use `hugo.Data`, so older Hugo fails). The extended build is not required.
 - `rg` (ripgrep) for local validation scripts
 
 Run locally:
@@ -35,6 +35,8 @@ hugo new post/my-new-post.md
 - `data/`: homepage and list datasets (`banner.yml`, `gallery.yml`, `projects.yml`, `resume.toml`, etc.).
 - `layouts/`: local template overrides and custom page layouts.
 - `assets/css/site.css`: the complete site stylesheet, plain CSS with no Sass step (theme CSS is not loaded).
+- `assets/css/fonts.css` + `static/fonts/`: self-hosted web fonts (latin + latin-ext), concatenated before `site.css`. No requests to Google Fonts.
+- `static/.htaccess`: 404 page and the `wiso.cz` -> `www.wiso.cz` 301. `static/robots.txt` is served as-is (`enableRobotsTXT = false`).
 - `scripts/`: prepublish and regression checks.
 - `themes/hugo-story/`: upstream theme source.
 
@@ -59,6 +61,15 @@ Posts:
 
 Canonical projects source:
 - Keep projects in `data/projects.yml` for the full projects page.
+
+## SEO and LLM discovery
+
+- `layouts/partials/seo.html`: meta description, canonical, Open Graph, `robots`, and one JSON-LD `@graph` (WebSite + Person + BlogPosting/ProfilePage/WebPage/CollectionPage).
+- Every page should set `description` in front matter. Set `schemaType: ProfilePage` for pages about Martin; `robots: "noindex, follow"` hides a page from search and the sitemap.
+- Tag pages with fewer than two posts are `noindex` and left out of `layouts/_default/sitemap.xml`.
+- `/index.xml` is a posts-only, full-content feed (`layouts/_default/rss.xml`); `/llms.txt` is generated from `layouts/index.llms.txt`.
+- `lastmod` comes from git (`enableGitInfo`).
+- Covers: ship JPEG/WebP around 1600px wide, not multi-MB PNG.
 
 ## Blog Comments (Disqus)
 

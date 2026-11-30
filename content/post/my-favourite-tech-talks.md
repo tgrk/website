@@ -1,6 +1,6 @@
 ---
 title: 'My Favorite Tech Talks'
-author: 'Martin Wiso'
+author: 'Martin Wišo'
 cover: '/media/github.png'
 tags: ['talks', 'technology', 'software']
 date: 2018-02-04T22:15:37+01:00

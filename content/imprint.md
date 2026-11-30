@@ -1,5 +1,6 @@
 ---
 title: "Imprint"
+description: "Legal notice (Impressum) for wiso.cz under § 5 TMG."
 date: 2026-01-15
 layout: "page"
 menu: "footer"

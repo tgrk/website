@@ -1,0 +1,7 @@
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# One canonical host: wiso.cz -> www.wiso.cz (301). http->https is handled by WEDOS in front of Apache.
+RewriteCond %{HTTP_HOST} ^wiso\.cz$ [NC]
+RewriteRule ^ https://www.wiso.cz%{REQUEST_URI} [R=301,L]

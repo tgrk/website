@@ -1,0 +1,23 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ site.Params.author }} writes about Elixir, Erlang/OTP, distributed systems, and AI-assisted software development. Full post content is in the RSS feed: {{ (site.Home.OutputFormats.Get "RSS").Permalink }}
+
+## About
+
+{{ range where (slice (site.GetPage "/about") (site.GetPage "/resume") (site.GetPage "/projects")) "Permalink" "ne" "" -}}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end }}
+## Writing
+
+{{ range where site.RegularPages "Section" "post" -}}
+{{- if not (in (.Params.robots | default "") "noindex") -}}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end -}}
+{{- end }}
+## Contact
+
+- Email: {{ site.Params.social.email }}
+- GitHub: {{ site.Params.social.github }}
+- LinkedIn: {{ site.Params.social.linkedin }}

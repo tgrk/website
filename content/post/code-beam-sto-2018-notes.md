@@ -1,6 +1,6 @@
 ---
 title: 'My Code BEAM STO 2018 Notes'
-author: 'Martin Wiso'
+author: 'Martin Wišo'
 cover: '/media/posts/codebeam_sto1.jpg'
 tags: ['Erlang', 'BEAM', 'conference']
 date: 2018-07-02T16:34:12+02:00
