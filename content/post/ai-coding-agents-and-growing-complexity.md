@@ -1,6 +1,6 @@
 ---
 title: "AI coding assistants and the value of removing code"
-cover: "/img/ai-code-complexity/cover-v3.png"
+cover: "/img/ai-code-complexity/cover-v3.jpg"
 tags: ["AI", "LLM", "agents", "software"]
 date: 2026-10-25T00:00:00+02:00
 draft: false

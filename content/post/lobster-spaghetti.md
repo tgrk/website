@@ -1,6 +1,6 @@
 ---
 title: "Lobster Spaghetti"
-cover: "/img/lobster-spaghetti.png"
+cover: "/img/lobster-spaghetti.jpg"
 tags: ["recipes"]
 date: 2026-09-05T12:00:00+02:00
 draft: false

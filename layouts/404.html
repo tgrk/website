@@ -1,0 +1,20 @@
+{{ define "main" }}
+
+{{ partial "site-nav" . }}
+
+<main class="wrapper style1 align-left" id="main">
+    <div class="inner">
+        <h1>Page not found</h1>
+        <p>That page doesn't exist or has moved.</p>
+        <div class="content align-left">
+            <p>Try <a href="{{ "post/" | relURL }}">all writing</a> or the <a href="{{ "/" | relURL }}">homepage</a>. Recent posts:</p>
+            <ol class="post-list">
+                {{ range first 5 (where site.RegularPages "Section" "post") }}{{ partial "post-row" . }}{{ end }}
+            </ol>
+        </div>
+    </div>
+</main>
+
+{{ partial "footer" . }}
+
+{{ end }}

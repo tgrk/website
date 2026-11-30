@@ -1,5 +1,6 @@
 ---
 title: "Privacy Policy"
+description: "How wiso.cz handles personal data, cookies, analytics consent, and comments."
 date: 2026-01-15
 layout: "page"
 menu: "footer"
@@ -41,8 +42,7 @@ Our website uses essential browser storage for functionality and to remember you
 
 ### Third-Party Services
 
-We may use the following third-party services:
-- **Font Delivery**: For web fonts (served from CDN)
+Web fonts are hosted on this server, so no font requests go to third parties. We may use the following third-party services:
 - **Google Analytics 4 (optional)**: Enabled only after you opt in via consent banner
 - **Disqus (blog comments)**: Post pages load the comment widget from Disqus, which may process usage data and set cookies. See the [Disqus privacy policy](https://disqus.com/privacy-policy/).
 

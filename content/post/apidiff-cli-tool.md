@@ -14,16 +14,16 @@ While rewriting some of [IDAGIO](https://asciinema.org) micro-services back to m
 
 <!--more-->
 
-# TL;TR
+## TL;TR
 
 [APIDiff](https://github.com/tgrk/apidiff) records HTTP API (JSON based) calls and compares them on both HTTP and JSON level. This is helpful when migrating or refactoring APIs to make sure your API contract did not change. It also stores basic performance metrics.
 
-# Overview
+## Overview
 
 You can find core functionality as part of this [asciinema](https://asciinema.org) recording bellow:
-[![](https://asciinema.org/a/219377.svg)](https://asciinema.org/a/219377)
+[![APIDiff recording comparing two API sessions in the terminal](https://asciinema.org/a/219377.svg)](https://asciinema.org/a/219377)
 
-# Features
+## Features
 
 My intention was to have a quite lean small tool that covers only features listed below:
 
@@ -33,13 +33,13 @@ My intention was to have a quite lean small tool that covers only features liste
 * Storing basic performance metrics
 * Ability to manage existing recorded sessions
 
-# Installation
+## Installation
 
 As of now, there is no OS package available and you have to have [golang](https://golang.org/doc/install) installed. After that you can use the following command:
 ```bash
 $ go get gopkg.in/tgrk/apidiff.v1
 ```
 
-# Credits
+## Credits
 
 This whole project is built around the concept of VCR/Cassette recording that is a great helper when your application integrates 3rd party services and IMO better way than using mocks written in your favourite programming language.
