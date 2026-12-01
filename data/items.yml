@@ -1,6 +1,2 @@
-title: "Selected writing"
+title: "Latest writing"
 id: "blog"
-posts:
-  - /post/ai-coding-agents-and-growing-complexity
-  - /post/elixir-project-tooling-for-ai-development
-  - /post/apidiff-cli-tool

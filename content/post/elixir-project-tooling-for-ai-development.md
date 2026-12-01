@@ -4,7 +4,6 @@ cover: "/img/elixir-tooling/cover.jpg"
 tags: ["Elixir", "BEAM", "software", "AI", "agents"]
 date: 2026-09-11T00:00:00+02:00
 draft: false
-featured: true
 description: "The Mix defaults, quality checks, CI workflows, and agent instructions behind Fittr—and the Elixir AI Starter template extracted from them."
 ---
 

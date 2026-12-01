@@ -4,7 +4,6 @@ cover: "/img/fittr/dashboard.png"
 tags: ["Elixir", "BEAM", "software", "fitness", "tracking"]
 date: 2026-09-05T15:00:00+02:00
 draft: true
-featured: true
 description: "Inside Fittr: Phoenix LiveView, Ecto without SQL, Mnesia transactions, and AI-assisted training plans—with Codex helping build the product."
 ---
 

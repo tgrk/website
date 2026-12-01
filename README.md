@@ -56,7 +56,7 @@ Pages:
 
 Posts:
 - `content/post/*.md`: full writing archive.
-- List published posts in `data/items.yml` to feature them on the homepage.
+- The homepage shows the four newest published posts, newest first.
 - Set valid `cover` and `description` in front matter.
 
 Canonical projects source:
@@ -79,10 +79,10 @@ Comments use Hugo's built-in Disqus template and the `wiso` shortname in `[servi
 
 - Theme base: `hugo-story` supplies only `baseof.html` and the Hugo plumbing. Its CSS, jQuery bundle and FontAwesome are no longer loaded (`layouts/partials/scripts.html` is intentionally empty).
 - Styling: `assets/css/site.css` is the whole stylesheet. Tokens live on `:root` with a dark-mode override; display type is Fira Sans Extra Condensed, reading type Literata, code Fira Code.
-- Homepage hero: `layouts/partials/featured-posts.html` presents selected posts as a message diagram on wide screens and a compact list on smaller screens.
+- Homepage hero: `layouts/partials/featured-posts.html` presents the four newest posts as a message diagram on wide screens and a compact list on smaller screens.
 - Relaunch direction:
   - split CTA emphasis (writing first, consulting/contact secondary),
-  - curated featured posts on homepage while keeping full archive on `/post/`,
+  - latest posts on homepage while keeping full archive on `/post/`,
   - dedicated non-blog UX for `/projects/`, `/resume/`, `/privacy/`, and `/imprint/`.
 
 ## Prepublish Checks

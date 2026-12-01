@@ -4,7 +4,6 @@ cover: "/img/llm-trust/cover.jpg"
 tags: ["LLM", "AI", "software", "technology"]
 date: 2026-09-20T00:00:00+02:00
 draft: false
-featured: true
 description: "Does trusting compilers, garbage collectors, and hardware mean we should trust LLMs in the same way? A look at abstraction, determinism, and the evidence behind delegation."
 ---
 
