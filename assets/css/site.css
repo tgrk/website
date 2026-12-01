@@ -490,7 +490,7 @@ samp {
   }
 }
 
-@media (width < 960px) {
+@media (max-width: 959.98px) {
   .exchange-lanes,
   .exchange-log::before,
   .exchange-log::after,

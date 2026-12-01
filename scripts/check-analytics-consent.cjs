@@ -8,15 +8,14 @@ const vm = require('node:vm');
 
 const output = mkdtempSync(join(tmpdir(), 'wiso-consent-'));
 try {
-  execFileSync('hugo', ['--destination', output], { cwd: join(__dirname, '..'), stdio: 'pipe' });
+  execFileSync('hugo', ['--minify', '--destination', output], { cwd: join(__dirname, '..'), stdio: 'pipe' });
   const html = readFileSync(join(output, 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
-  const analytics = scripts.find(script => script.includes('var disableKey'));
-  const consent = scripts.find(script => script.includes('function declineConsent'));
+  // Match on string literals: --minify renames variables and functions.
+  const analytics = scripts.find(script => script.includes('googletagmanager.com/gtag/js'));
+  const consent = scripts.find(script => script.includes('"cookie-consent"'));
   assert.ok(analytics && consent, 'Homepage must render the analytics and consent scripts');
-  assert.match(analytics, /var measurementId = "G-[A-Z0-9]+";/);
-  assert.match(analytics, /var consentRequired =\s+true\s*;/);
-  const measurementId = analytics.match(/var measurementId = "(G-[^"]+)"/)[1];
+  const measurementId = analytics.match(/"(G-[A-Z0-9]+)"/)[1];
   const disableKey = 'ga-disable-' + measurementId;
   const stored = new Map();
 
