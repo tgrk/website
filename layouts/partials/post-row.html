@@ -1,9 +1,15 @@
 {{/* One row in a post list. Context: a page. */}}
-<li class="post-row">
+<li class="post-row{{ if .Params.cover }} has-thumb{{ end }}">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
     <div>
         <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         <p>{{ .Description | default .Summary | plainify | truncate 160 }}</p>
         <p class="post-row-meta">{{ .ReadingTime }} min read</p>
     </div>
+    {{ with .Params.cover }}
+    {{/* Decorative duplicate of the title link, so it stays out of the tab order and screen readers. */}}
+    <a class="post-thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+        {{ partial "image" (dict "src" . "alt" "" "widths" (slice 160 320) "ratio" 0.625 "sizes" "(min-width: 640px) 10rem, 6rem") }}
+    </a>
+    {{ end }}
 </li>
