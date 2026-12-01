@@ -1,0 +1,22 @@
+{{- /*
+  Responsive WebP <img> for a local raster image; remote, SVG or unknown paths fall back to a plain <img>.
+  Context: dict with src, alt, sizes, widths (ints), and optional class, title, eager (bool), ratio (height/width, crops to it).
+  Local paths resolve through the static/img and content/media mounts in config.toml.
+*/ -}}
+{{- $img := "" -}}
+{{- if not (or (hasPrefix .src "http") (findRE `\.svg(\?|$)` .src)) }}{{ $img = resources.Get (strings.TrimPrefix "/" .src) }}{{ end -}}
+{{- with $img -}}
+  {{- $ws := slice -}}
+  {{- range $.widths }}{{ if le . $img.Width }}{{ $ws = $ws | append . }}{{ end }}{{ end -}}
+  {{- if not $ws }}{{ $ws = slice $img.Width }}{{ end -}}
+  {{- $set := slice -}}
+  {{- $last := $img -}}
+  {{- range $ws -}}
+    {{- if $.ratio }}{{ $last = $img.Fill (printf "%dx%d webp Smart" . (int (math.Round (mul . $.ratio)))) }}{{ else }}{{ $last = $img.Resize (printf "%dx webp" .) }}{{ end -}}
+    {{- $set = $set | append (printf "%s %dw" $last.RelPermalink $last.Width) -}}
+  {{- end -}}
+  {{- /* Dominant colour paints the box while the file downloads; JPEG only, as it would show through transparent PNGs. */ -}}
+  <img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $.alt }}"{{ with $.title }} title="{{ . }}"{{ end }}{{ with $.class }} class="{{ . }}"{{ end }}{{ if eq $img.MediaType.SubType "jpeg" }} style="background-color: {{ index $img.Colors 0 | safeCSS }}"{{ end }}{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" />
+{{- else -}}
+  <img src="{{ .src | relURL }}" alt="{{ .alt }}"{{ with .title }} title="{{ . }}"{{ end }}{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" />
+{{- end -}}
