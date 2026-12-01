@@ -1,6 +1,6 @@
 ---
 title: "Fittr: a personal fitness workspace built with Elixir and Codex"
-cover: "/img/fittr/dashboard.png"
+cover: "/img/fittr/dashboard.jpg"
 tags: ["Elixir", "BEAM", "software", "fitness", "tracking"]
 date: 2026-09-05T15:00:00+02:00
 draft: true
@@ -23,7 +23,7 @@ Training records can contain multiple exercises, with details such as sets, repe
 
 That creates a practical loop: plan a session, record what happened, compare it with recent recovery data, then review the next part of the schedule. The overview scores and load estimates are application heuristics; I treat them as summaries to inspect, rather than measurements with more precision than the inputs support.
 
-![Fittr program calendar showing running and strength sessions, with planned, completed, replacement, and skipped states.](/img/fittr/program-calendar.png)
+![Fittr program calendar showing running and strength sessions, with planned, completed, replacement, and skipped states.](/img/fittr/program-calendar.jpg)
 
 *The program calendar connects planned sessions with the training that actually happened. Screenshots throughout this post come from the local development app in September 2026.*
 
@@ -95,7 +95,7 @@ Weekly report generation uses a named async task. The event handler cancels the 
 
 Oura trend intelligence follows a similar pattern. It maintains a baseline dataset, recomputes the selected view asynchronously, and resets the displayed stream when the result arrives. The UI can show that analysis is in progress while keeping the rest of the page available.
 
-![Fittr Oura page showing sleep, readiness, and activity averages, sleep consistency, and trend intelligence with a 180-day baseline.](/img/fittr/oura-summary.png)
+![Fittr Oura page showing sleep, readiness, and activity averages, sleep consistency, and trend intelligence with a 180-day baseline.](/img/fittr/oura-summary.jpg)
 
 *The Oura view puts recent readings beside trend context. Confidence and data availability are part of the interface.*
 
