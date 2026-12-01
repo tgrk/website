@@ -4,7 +4,6 @@ cover: "/img/ai-code-complexity/cover-v3.jpg"
 tags: ["AI", "LLM", "agents", "software"]
 date: 2026-10-25T00:00:00+02:00
 draft: false
-featured: true
 description: "AI assistants make adding code easier. Deciding what to simplify, remove, or avoid building still takes engineering judgment."
 ---
 

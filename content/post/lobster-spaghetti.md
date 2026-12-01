@@ -4,7 +4,6 @@ cover: "/img/lobster-spaghetti.jpg"
 tags: ["recipes"]
 date: 2026-09-05T12:00:00+02:00
 draft: false
-featured: false
 description: "Spaghetti with lobster, shallot, garlic, a little chilli, and a light cream sauce finished with Parmesan and lemon."
 ---
 
