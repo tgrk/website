@@ -3,5 +3,7 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 
 # One canonical host: wiso.cz -> www.wiso.cz (301). http->https is handled by WEDOS in front of Apache.
+# Use the original path because WEDOS rewrites REQUEST_URI before this rule runs.
 RewriteCond %{HTTP_HOST} ^wiso\.cz$ [NC]
-RewriteRule ^ https://www.wiso.cz%{REQUEST_URI} [R=301,L]
+RewriteCond %{THE_REQUEST} "^\S+\s+(/[^\s?]*)"
+RewriteRule ^ https://www.wiso.cz%1 [R=301,L,NE]
