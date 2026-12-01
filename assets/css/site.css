@@ -746,28 +746,28 @@ nav[aria-label="Post topics"] h2 {
   padding-block: 1.5rem;
 }
 
-.post-row.has-thumb {
-  grid-template-columns: minmax(0, 1fr) 6rem;
-}
-
-.post-row.has-thumb time {
-  grid-column: 1 / -1;
-}
-
 @media (min-width: 640px) {
-  .post-row,
-  .post-row.has-thumb {
-    grid-template-columns: 6rem minmax(0, 1fr) 10rem;
+  .post-row {
+    grid-template-columns: 6rem minmax(0, 1fr);
   }
+}
 
-  .post-row.has-thumb time {
-    grid-column: auto;
-  }
+/* flow-root contains the floated thumbnail, so short summaries don't let it spill into the next row. */
+.post-row-body {
+  display: flow-root;
 }
 
 .post-thumb {
-  align-self: start;
-  padding-top: 0.35rem;
+  float: left;
+  width: 7rem;
+  margin: 0.3rem 1rem 0.25rem 0;
+}
+
+@media (min-width: 640px) {
+  .post-thumb {
+    width: 10rem;
+    margin-right: 1.25rem;
+  }
 }
 
 .post-thumb img {
