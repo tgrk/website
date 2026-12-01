@@ -16,7 +16,7 @@
     {{- $set = $set | append (printf "%s %dw" $last.RelPermalink $last.Width) -}}
   {{- end -}}
   {{- /* Dominant colour paints the box while the file downloads; JPEG only, as it would show through transparent PNGs. */ -}}
-  <img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $.alt }}"{{ with $.title }} title="{{ . }}"{{ end }}{{ with $.class }} class="{{ . }}"{{ end }}{{ if eq $img.MediaType.SubType "jpeg" }} style="background-color: {{ index $img.Colors 0 | safeCSS }}"{{ end }}{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" />
+  <img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $.alt }}"{{ with $.title }} title="{{ . }}"{{ end }}{{ with $.class }} class="{{ . }}"{{ end }}{{ if eq $img.MediaType.SubType "jpeg" }}{{ with $img.Colors }} style="background-color: {{ index . 0 | safeCSS }}"{{ end }}{{ end }}{{ if $.eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" />
 {{- else -}}
   <img src="{{ .src | relURL }}" alt="{{ .alt }}"{{ with .title }} title="{{ . }}"{{ end }}{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" />
 {{- end -}}
