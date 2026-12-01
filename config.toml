@@ -27,6 +27,18 @@ enableGitInfo = true
   isPlainText = true
   notAlternative = true
 
+# Expose post images to Hugo's image pipeline (layouts/partials/image.html); static/ still publishes the originals.
+# Declaring an assets mount drops the default one, so assets/ is listed again.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/img"
+  target = "assets/img"
+[[module.mounts]]
+  source = "content/media"
+  target = "assets/media"
+
 [outputs]
   home = ["HTML", "RSS", "llms"]
 

@@ -34,8 +34,7 @@
 
         {{ with .Params.cover }}
         <figure class="post-cover">
-            {{ $local := path.Join "static" . }}
-            <img src="{{ . | relURL }}" alt="{{ $.Title }}"{{ if fileExists $local }}{{ with imageConfig $local }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }} loading="eager" fetchpriority="high" decoding="async" />
+            {{ partial "image" (dict "src" . "alt" $.Title "widths" (slice 480 720 1080 1440) "sizes" "(min-width: 46rem) 42rem, 100vw" "eager" true) }}
         </figure>
         {{ end }}
 
