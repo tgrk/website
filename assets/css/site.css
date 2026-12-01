@@ -741,32 +741,34 @@ nav[aria-label="Post topics"] h2 {
 }
 
 .post-row {
-  display: grid;
-  gap: 0.25rem 1.5rem;
-  padding-block: 1.5rem;
+  padding-block: 1.25rem;
 }
 
-@media (min-width: 640px) {
-  .post-row {
-    grid-template-columns: 6rem minmax(0, 1fr);
-  }
-}
-
-/* flow-root contains the floated thumbnail, so short summaries don't let it spill into the next row. */
+/* Thumbnail and text side by side; rows without a cover give the text the full width. */
 .post-row-body {
-  display: flow-root;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.post-row-body > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .post-thumb {
-  float: left;
-  width: 7rem;
-  margin: 0.3rem 1rem 0.25rem 0;
+  flex: none;
+  width: 6rem;
+  margin-top: 0.3rem;
 }
 
 @media (min-width: 640px) {
+  .post-row-body {
+    gap: 1.25rem;
+  }
+
   .post-thumb {
     width: 10rem;
-    margin-right: 1.25rem;
   }
 }
 
@@ -781,10 +783,7 @@ nav[aria-label="Post topics"] h2 {
 }
 
 .post-row time {
-  font-size: 0.875rem;
-  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
-  padding-top: 0.35rem;
 }
 
 .post-row h3 {
