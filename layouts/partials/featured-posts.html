@@ -1,7 +1,9 @@
 <!-- Featured writing, drawn as a space-time diagram: posts are messages to the reader, the last one is the reply path. -->
-{{ $posts := first 4 (sort (where site.RegularPages "Section" "post") "Date" "desc") }}
-<section class="exchange" id="{{ .id }}" tabindex="-1" aria-labelledby="exchange-title">
-    <h2 id="exchange-title">{{ .title }}</h2>
+{{/* Recipes stay off the consulting homepage. */}}
+{{ $posts := complement (where site.RegularPages "Params.tags" "intersect" (slice "recipes")) (where site.RegularPages "Section" "post") }}
+{{ $posts = first 4 (sort $posts "Date" "desc") }}
+<section class="exchange" {{ with .id }}id="{{ . }}"{{ end }} tabindex="-1" aria-labelledby="exchange-title">
+    <h2 id="exchange-title">{{ .title | default "Latest writing" }}</h2>
     <p class="exchange-lanes" aria-hidden="true"><span>Martin</span><span>You</span></p>
     <ol class="exchange-log">
         {{ range $i, $post := $posts }}

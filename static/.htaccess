@@ -7,3 +7,6 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^wiso\.cz$ [NC]
 RewriteCond %{THE_REQUEST} "^\S+\s+(/[^\s?]*)"
 RewriteRule ^ https://www.wiso.cz%1 [R=301,L,NE]
+# Fallback when THE_REQUEST has no origin-form path (e.g. absolute-form request line).
+RewriteCond %{HTTP_HOST} ^wiso\.cz$ [NC]
+RewriteRule ^ https://www.wiso.cz/ [R=301,L]
