@@ -8,7 +8,8 @@
 {{- with $img -}}
   {{- $ws := slice -}}
   {{- range $.widths }}{{ if le . $img.Width }}{{ $ws = $ws | append . }}{{ end }}{{ end -}}
-  {{- if not $ws }}{{ $ws = slice $img.Width }}{{ end -}}
+  {{- /* A requested width beyond the original is served as the original, so high-DPI screens still get full detail. */ -}}
+  {{- if and (lt (len $ws) (len $.widths)) (not (in $ws $img.Width)) }}{{ $ws = $ws | append $img.Width }}{{ end -}}
   {{- $set := slice -}}
   {{- $last := $img -}}
   {{- range $ws -}}
