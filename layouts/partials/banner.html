@@ -4,7 +4,7 @@
     {{ with .subtitle }}<p class="hero-role">{{ . }}</p>{{ end }}
     {{ with .content }}<p class="hero-lede">{{ . | safeHTML }}</p>{{ end }}
     <div class="hero-actions">
-        <a class="button primary" href="#blog">Read my writing</a>
+        <a class="button primary" href="{{ "post/" | relURL }}">Read my writing</a>
         {{ with site.Params.social.email }}<a class="button hero-contact" href="mailto:{{ . }}">Get in touch</a>{{ end }}
     </div>
 </header>
